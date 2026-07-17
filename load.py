@@ -1,21 +1,32 @@
 import sqlite3
+import logging
 
-from config import DB_NAME
-from config import TABLE_NAME
+from config import DB_NAME, TABLE_NAME
+
 
 def load_data(df):
+    """
+    Loads the transformed data into SQLite.
+    Implements idempotency by replacing the table.
+    """
 
-    conn = sqlite3.connect(DB_NAME)
+    try:
+        logging.info("Starting load process")
 
-    cursor = conn.cursor()
+        conn = sqlite3.connect(DB_NAME)
 
-    cursor.execute(f"DELETE FROM {TABLE_NAME}")
+        df.to_sql(
+            TABLE_NAME,
+            conn,
+            if_exists="replace",
+            index=False
+        )
 
-    df.to_sql(TABLE_NAME,
-              conn,
-              if_exists="append",
-              index=False)
+        conn.commit()
+        conn.close()
 
-    conn.commit()
+        logging.info(f"Successfully loaded {len(df)} rows")
 
-    conn.close()
+    except Exception as e:
+        logging.exception("Load failed")
+        raise
