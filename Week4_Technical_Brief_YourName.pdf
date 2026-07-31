@@ -1,0 +1,70 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+BT
+/F1 12 Tf
+72 740 Td
+(Why We Must Automate Our Data Pipelines) Tj
+0 -14 Td
+0 -14 Td
+(Manual data entry can quietly create large problems. Imagine a regional operations team) Tj
+0 -14 Td
+(entering shipment and tank readings into a spreadsheet by hand every hour. One missed) Tj
+0 -14 Td
+(decimal or one copied value can cause the wrong product to be flagged as low, and a) Tj
+0 -14 Td
+(manager may order extra stock or delay a delivery for the wrong depot. In one real-world) Tj
+0 -14 Td
+(style example, a small input mistake led to a full-day outage because the team reacted to) Tj
+0 -14 Td
+(bad information and sent crews to the wrong site.) Tj
+0 -14 Td
+0 -14 Td
+(Automation is like replacing a bucket line with an automatic irrigation system. Instead of) Tj
+0 -14 Td
+(people carrying water from place to place, the system delivers the right amount at the) Tj
+0 -14 Td
+(right time without constant attention. Our pipeline works in the same way. It collects) Tj
+0 -14 Td
+(data, checks it for quality, and places it in the right location without a person needing) Tj
+0 -14 Td
+(to do every step manually.) Tj
+0 -14 Td
+0 -14 Td
+(The value is clear. Automation saves time because staff no longer need to copy, clean, and) Tj
+0 -14 Td
+(move data by hand. It reduces errors because the process checks the data before it is) Tj
+0 -14 Td
+(used. It also helps leaders make faster decisions because the latest information is ready) Tj
+0 -14 Td
+(when they need it. In practice, this means fewer delays, lower rework, and better use of) Tj
+0 -14 Td
+(staff time. The cost of waiting for manual updates is far greater than the cost of) Tj
+0 -14 Td
+(building a simple automated process.) Tj
+ET
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000000311 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+2007
+%%EOF

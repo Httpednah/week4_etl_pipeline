@@ -1,32 +1,27 @@
-import sqlite3
 import logging
+import sqlite3
+from pathlib import Path
 
 from config import DB_NAME, TABLE_NAME
 
 
 def load_data(df):
-    """
-    Loads the transformed data into SQLite.
-    Implements idempotency by replacing the table.
-    """
+    """Load the transformed data into SQLite in an idempotent way."""
+    logging.info("Starting load phase")
 
+    db_path = Path(DB_NAME)
+    db_path.parent.mkdir(parents=True, exist_ok=True)
+
+    conn = sqlite3.connect(db_path)
     try:
-        logging.info("Starting load process")
-
-        conn = sqlite3.connect(DB_NAME)
-
-        df.to_sql(
-            TABLE_NAME,
-            conn,
-            if_exists="replace",
-            index=False
-        )
-
+        conn.execute(f'DROP TABLE IF EXISTS "{TABLE_NAME}"')
+        df.to_sql(TABLE_NAME, conn, index=False)
         conn.commit()
-        conn.close()
-
-        logging.info(f"Successfully loaded {len(df)} rows")
-
-    except Exception as e:
+        logging.info("Successfully loaded %s rows into %s", len(df), db_path)
+        return len(df)
+    except Exception:
+        conn.rollback()
         logging.exception("Load failed")
         raise
+    finally:
+        conn.close()
